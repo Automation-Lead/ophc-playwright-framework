@@ -1,0 +1,25 @@
+{
+  "name": "ophc-playwright-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:login": "npx playwright test src/tests/login.spec.js --headed",
+    "test:debug": "npx playwright test src/tests/login.spec.js --debug",
+    "report:playwright": "npx playwright show-report reports/playwright-html",
+    "report:allure": "npx allure generate reports/allure-results --clean -o reports/allure-report",
+    "report:allure:open": "npx allure open reports/allure-report",
+    "test:allure": "npm run test && npm run report:allure && npm run report:allure:open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^25.9.3",
+    "allure-commandline": "^2.43.0",
+    "allure-playwright": "^3.10.1"
+  }
+}

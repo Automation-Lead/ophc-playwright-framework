@@ -1,0 +1,22 @@
+# Node modules
+node_modules/
+
+# Playwright generated files
+test-results/
+playwright-report/
+
+# Generated reports
+reports/playwright-html/
+reports/allure-results/
+reports/allure-report/
+
+# Manual screenshots and logs
+screenshots/
+logs/
+
+# Environment secrets
+.env
+
+# OS / editor files
+.vscode/
+.DS_Store
