@@ -7,6 +7,9 @@ class ProfilePage {
     );
 
     this.logoutButton = page.locator("//span[normalize-space()='Log out']");
+  
+  this.networkErrorMessage = page.locator("text=Network error. Please check your connection.");
+  
   }
 
   async waitForProfileButton() {
@@ -35,6 +38,20 @@ class ProfilePage {
     await this.clickProfileButton();
     await this.clickLogout();
   }
+
+async isNetworkErrorDisplayed() {
+    return await this.networkErrorMessage.isVisible().catch(() => false);
+}
+
+async getNetworkErrorText() {
+    return await this.networkErrorMessage.textContent();
+}
+
+
+
+
+
+
 }
 
 module.exports = { ProfilePage };

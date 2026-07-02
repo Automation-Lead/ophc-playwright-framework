@@ -1,16 +1,16 @@
 const { test, expect } = require('@playwright/test');
 const { allure } = require('allure-playwright');
 
-const { HomePage } = require('../pages/HomePage');
-const { LoginPage } = require('../pages/LoginPage');
-const { OtpPage } = require('../pages/OtpPage');
-const { ProfilePage } = require('../pages/ProfilePage');
+const { HomePage } = require('../../../pages/HomePage');
+const { LoginPage } = require('../../../pages/LoginPage');
+const { OtpPage } = require('../../../pages/OtpPage');
+const { ProfilePage } = require('../../../pages/ProfilePage');
 
-const { baseUrl } = require('../../config/env');
-const { mobileNumber, otp } = require('../testdata/loginData');
+const { baseUrl } = require('../../../../config/env');
+const { mobileNumber, otp } = require('../../../testdata/loginData');
 
-const { takeScreenshot } = require('../utils/screenshotHelper');
-const { writeLog } = require('../utils/logger');
+const { takeScreenshot } = require('../../../utils/screenshotHelper');
+const { writeLog } = require('../../../utils/logger');
 
 test('User should login with mobile OTP and logout successfully', async ({ page }) => {
   await allure.epic('OPHC Patient Application');
@@ -70,9 +70,29 @@ test('User should login with mobile OTP and logout successfully', async ({ page 
   });
 
   await allure.step('Logout successfully', async () => {
+
     await profilePage.clickLogout();
+
+    // Verify logout
     await expect(homePage.loginButton).toBeVisible();
-    await takeScreenshot(page, '08-after-logout.png');
-    writeLog('Logout successful');
-  });
+
+    // Check unexpected network error
+    if (await profilePage.isNetworkErrorDisplayed()) {
+
+        const errorText = await profilePage.getNetworkErrorText();
+
+        await takeScreenshot(page, '08-network-error.png');
+
+        writeLog(`Application Bug: ${errorText}`);
+
+        console.log("Application Bug:", errorText);
+    } else {
+
+        await takeScreenshot(page, '08-after-logout.png');
+
+        writeLog("Logout successful");
+
+    }
+
+});
 });

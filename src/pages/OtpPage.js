@@ -9,6 +9,9 @@ class OtpPage {
 
     this.verifyButton = page.locator("//button[@type='submit']");
     this.popup = page.locator("//div[@class='cdk-overlay-container']");
+  
+  this.invalidOtpMessage = page.locator("text=Invalid OTP code. Please check and try again.");
+  
   }
 
   async waitForOtpPage() {
@@ -43,6 +46,17 @@ class OtpPage {
     await this.verifyOtpEntered(otp);
     await this.clickVerify();
   }
+
+
+async verifyInvalidOtpMessage() {
+    await expect(this.invalidOtpMessage).toBeVisible({
+        timeout: 10000
+    });
+}
+
+
+
+
 }
 
 module.exports = { OtpPage };

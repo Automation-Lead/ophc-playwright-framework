@@ -1,8 +1,0 @@
-[25/6/2026, 2:19:25 pm] Home page opened
-[25/6/2026, 2:19:26 pm] Home page Login button clicked
-[25/6/2026, 2:19:27 pm] Mobile number entered
-[25/6/2026, 2:19:28 pm] OTP page displayed
-[25/6/2026, 2:19:31 pm] OTP entered successfully
-[25/6/2026, 2:19:32 pm] Success popup displayed
-[25/6/2026, 2:19:33 pm] Profile menu opened
-[25/6/2026, 2:19:34 pm] Logout successful
