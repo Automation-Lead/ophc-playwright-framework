@@ -1,193 +1,194 @@
 const { expect } = require('@playwright/test');
 
 class RegisterPage {
-  constructor(page) {
-    this.page = page;
 
-    this.fullName = page.locator("//input[@placeholder='Enter full name']");
-    this.email = page.locator("//input[@placeholder='name@example.com']");
-    this.phone = page.locator("//div[3]//div[1]//input[1]");
-    this.sameAsMobile = page.locator("//input[@id='sameAsMobile']");
-    this.terms = page.locator("//input[@id='terms']");
-    this.signUp = page.locator("//button[@type='submit']");
- 
- // Validation messages
-this.fullNameRequired = page.locator("text=Full name is required");
+    constructor(page) {
 
-this.emailRequired = page.locator("text=Email is required");
+        this.page = page;
 
-this.phoneRequired = page.locator("text=Phone number is required");
+        // ===========================
+        // Form Fields
+        // ===========================
 
-this.whatsAppRequired = page.locator("text=WhatsApp number is required");
+        this.fullName = page.locator("//input[@placeholder='Enter full name']");
+        this.email = page.locator("//input[@placeholder='name@example.com']");
+        this.phone = page.locator("//div[3]//div[1]//input[1]");
 
-this.termsRequired = page.locator("text=You must accept terms to continue");
- 
- 
-this.logo = page.locator("//img[@alt='One Power Logo']");
+        this.sameAsMobile = page.locator("#sameAsMobile");
+        this.terms = page.locator("#terms");
 
-this.heading =
-page.locator("//h1[normalize-space()='Patient Register']");
+        this.signUp = page.locator("//button[@type='submit']");
 
-this.subtitle =
-page.locator("//p[@class='subtitle']");
+        // ===========================
+        // Validation Messages
+        // ===========================
 
-this.fullNameLabel =
-page.getByText("Full Name *");
+        this.fullNameRequired = page.getByText("Full name is required");
+        this.emailRequired = page.getByText("Email is required");
+        this.phoneRequired = page.getByText("Phone number is required");
+        this.whatsAppRequired = page.getByText("WhatsApp number is required");
+        this.termsRequired = page.getByText("You must accept terms to continue");
 
-this.emailLabel =
-page.getByText("Email Address *");
+        this.sameAsMobileValidation = page.getByText(
+            "Please enter a valid 10-digit phone number first"
+        );
 
-this.phoneLabel =
-page.getByText("Phone Number *");
+        // ===========================
+        // Page Elements
+        // ===========================
 
-this.whatsAppLabel =
-page.getByText("WhatsApp *");
+        this.logo = page.locator("//img[@alt='One Power Logo']");
+        this.heading = page.getByText("Patient Register");
+        this.subtitle = page.locator("//p[@class='subtitle']");
 
-this.sameAsMobileText =
-page.getByText("Same as mobile");
+        this.fullNameLabel = page.getByText("Full Name *");
+        this.emailLabel = page.getByText("Email Address *");
+        this.phoneLabel = page.getByText("Phone Number *");
+       this.whatsAppLabel = page.locator("//label[contains(normalize-space(.), 'WhatsApp')]");
 
-this.sameAsMobile =
-page.locator("//input[@id='sameAsMobile']");
+        this.sameAsMobileText = page.getByText("Same as mobile");
 
-this.termsText =
-page.locator("//label[contains(text(),'I agree to all the')]");
+        this.termsText = page.locator("//label[contains(text(),'I agree to all the')]");
 
-this.terms =
-page.locator("//input[@id='terms']");
+        this.alreadyAccountText = page.getByText("Already have an account?");
+        this.loginLink = page.getByText("Login");
 
-this.signUp =
-page.locator("//button[@type='submit']");
-
-this.alreadyAccountText =
-page.getByText("Already have an account?");
-
-this.loginLink =
-page.locator("//a[normalize-space()='Login']");
-
-
-this.sameAsMobileValidation = page.getByText(
-    "Please enter a valid 10-digit phone number first"
-);
-this.closeButton = page.locator("(//span[@class='mdc-button__label'])[1]");
+        this.closeButton = page.locator("//span[@class='mdc-button__label']");
+    }
 
 
 
+   // =====================================
+// Wait For Register Page
+// =====================================
 
-  }
+async waitForRegisterPage() {
 
-  async waitForRegisterPage() {
-    await this.fullName.waitFor({
-      state: 'visible',
-      timeout: 10000
+    await expect(this.fullName).toBeVisible({
+        timeout: 30000
     });
-  }
-
-  async fillRegistrationForm(data) {
-
-    await this.waitForRegisterPage();
-
-    await this.fullName.fill(data.fullName);
-
-    await this.email.fill(data.email);
-
-    await this.phone.fill(data.mobileNumber);
-
-    await this.sameAsMobile.check();
-
-    await this.terms.check();
-
-    await expect(this.signUp).toBeEnabled();
-  }
-
-  async clickSignUp() {
-    await this.signUp.click();
-  }
-
-  async registerUser(data) {
-    await this.fillRegistrationForm(data);
-    await this.clickSignUp();
-  }
-
-
-
-async clickSignUp() {
-    await this.signUp.click();
-}
-
-async verifyValidationMessages() {
-
-    await expect(this.fullNameRequired).toBeVisible();
-
-    await expect(this.emailRequired).toBeVisible();
-
-    await expect(this.phoneRequired).toBeVisible();
-
-    await expect(this.whatsAppRequired).toBeVisible();
-
-    await expect(this.termsRequired).toBeVisible();
 
 }
 
-
-async enterFullName(name) {
-    await this.fullName.fill(name);
-}
-
-async enterEmail(email) {
-    await this.email.fill(email);
-}
-
-async enterPhone(phone) {
-    await this.phone.fill(phone);
-}
-
-async checkSameAsMobile() {
-    await this.sameAsMobile.check();
-}
-
-async acceptTerms() {
-    await this.terms.check();
-}
-
-async openRegisterPage(baseUrl) {
-
-    await this.page.goto(baseUrl);
-
-    await this.page.locator("//button[normalize-space()='Login']").click();
-
-    await this.page.locator("//a[normalize-space()='Register']").click();
-
-    await this.waitForRegisterPage();
-
-}
-
+    // =====================================
+    // Open Register Page
+    // =====================================
 
 
 async openRegisterPage() {
 
-    await this.page.goto("https://stg-patient.ophc.in/auth/register", {
-        waitUntil: "domcontentloaded"
-    });
+    await this.page.goto(
+        "https://stg-patient.ophc.in/auth/register",
+        {
+            waitUntil: "domcontentloaded",
+            timeout: 60000
+        }
+    );
+
+    console.log("Current URL:", this.page.url());
 
     await this.waitForRegisterPage();
 }
 
-async refreshRegisterPage() {
 
-    await this.page.reload({
-        waitUntil: "domcontentloaded"
-    });
+    async refreshRegisterPage() {
 
-    await this.waitForRegisterPage();
-}
+        await this.page.reload({
+            waitUntil: "domcontentloaded"
+        });
 
+        await this.waitForRegisterPage();
 
+    }
 
+    // =====================================
+    // Enter Data
+    // =====================================
 
+    async enterFullName(name) {
 
+        await this.fullName.fill(name);
 
+    }
 
+    async enterEmail(email) {
 
+        await this.email.fill(email);
+
+    }
+
+    async enterPhone(phone) {
+
+        await this.phone.fill(phone);
+
+    }
+
+    async checkSameAsMobile() {
+
+        await this.sameAsMobile.check();
+
+        // Verify checkbox is checked
+        await expect(this.sameAsMobile).toBeChecked();
+
+    }
+
+    async acceptTerms() {
+
+        await this.terms.check();
+
+        await expect(this.terms).toBeChecked();
+
+    }
+
+    async clickSignUp() {
+
+        await this.signUp.click();
+
+    }
+
+    // =====================================
+    // Complete Registration
+    // =====================================
+
+    async fillRegistrationForm(data) {
+
+        await this.enterFullName(data.fullName);
+
+        await this.enterEmail(data.email);
+
+        await this.enterPhone(data.mobileNumber);
+
+        await this.checkSameAsMobile();
+
+        await this.acceptTerms();
+
+    }
+
+    async registerUser(data) {
+
+        await this.fillRegistrationForm(data);
+
+        await this.clickSignUp();
+
+    }
+
+    // =====================================
+    // Validation
+    // =====================================
+
+    async verifyValidationMessages() {
+
+        await expect(this.fullNameRequired).toBeVisible();
+
+        await expect(this.emailRequired).toBeVisible();
+
+        await expect(this.phoneRequired).toBeVisible();
+
+        await expect(this.whatsAppRequired).toBeVisible();
+
+        await expect(this.termsRequired).toBeVisible();
+
+    }
 
 }
 

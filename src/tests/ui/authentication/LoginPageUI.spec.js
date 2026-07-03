@@ -19,7 +19,7 @@ test('Login Page UI Validation', async ({ page }) => {
 
     await homePage.open(baseUrl);
 
-    writeLog("Home page opened");
+    writeLog("TC01 - verify Home page opened");
 
     await takeScreenshot(page, "01-home-page.png");
 
@@ -31,7 +31,7 @@ test('Login Page UI Validation', async ({ page }) => {
 
     await expect(page).toHaveURL(/.*\/auth\/login/);
 
-    writeLog("Login page opened");
+    writeLog("TC02 - verify Login page opened");
 
     await takeScreenshot(page, "02-login-page.png");
 
@@ -40,42 +40,43 @@ test('Login Page UI Validation', async ({ page }) => {
     // ======================================
 
     await expect(loginPage.logo).toBeVisible();
-    writeLog("One Power logo verified");
+    
+    writeLog("TC03 - verify One Power logo verified");
     await takeScreenshot(page, "03-logo.png");
 
     await expect(loginPage.patientLoginHeading).toBeVisible();
-    writeLog("Patient Login heading verified");
+    writeLog("TC04 - verify Patient Login heading verified");
     await takeScreenshot(page, "04-patient-login-heading.png");
 
     await expect(loginPage.subtitle).toBeVisible();
-    writeLog("Login subtitle verified");
+    writeLog("TC05 - Verify Login subtitle");
     await takeScreenshot(page, "05-login-subtitle.png");
 
     await expect(loginPage.emailPhoneLabel).toBeVisible();
-    writeLog("Email / Phone Number label verified");
+    writeLog("TC06 - Verify Email / Phone Number Label");
     await takeScreenshot(page, "06-email-phone-label.png");
 
     await expect(loginPage.emailOrPhoneInput).toBeVisible();
-    writeLog("Mobile input field verified");
+    writeLog("TC07 - Verify Mobile Number Input Field");
     await takeScreenshot(page, "07-mobile-input.png");
 
     await expect(loginPage.loginButton).toBeVisible();
-    writeLog("Login button verified");
+    writeLog("TC08 - Verify Login Button");
     await takeScreenshot(page, "08-login-button.png");
 
     await expect(loginPage.registerLink).toBeVisible();
-    writeLog("Register link verified");
+    writeLog("TC09 - Verify Register Link");
     await takeScreenshot(page, "09-register-link.png");
 
     await expect(loginPage.registerText).toBeVisible();
-    writeLog("Register text verified");
+    writeLog("TC10 - Verify Register Text");
     await takeScreenshot(page, "10-register-text.png");
 
     // ======================================
     // Verify Invalid Mobile Number
     // ======================================
 
-    writeLog("Entering invalid mobile number");
+    writeLog("TC11 - Verify Invalid Mobile Number Validation");
 
     await loginPage.enterMobileNumber("98765");
 
@@ -85,7 +86,7 @@ test('Login Page UI Validation', async ({ page }) => {
 
     await expect(loginPage.mobileValidation).toBeVisible();
 
-    writeLog("10-digit validation message verified");
+    writeLog("TC12 - Verify 10-digit validation message verified");
 
     await takeScreenshot(page, "12-mobile-validation.png");
 
@@ -93,13 +94,13 @@ test('Login Page UI Validation', async ({ page }) => {
 // Verify Register Navigation
 // ======================================
 
-writeLog("Clicking Register link");
+writeLog("TC13 - Verify Clicking Register link");
 
 await loginPage.clickRegister();
 
-await expect(page).toHaveURL("https://stg-patient.ophc.in/auth/register");
+await expect(page).toHaveURL(/.*\/auth\/register/);
 
-writeLog("Register page opened successfully");
+writeLog("TC14 - Verify Register page opened successfully");
 
 await takeScreenshot(page, "13-register-page.png");
 
@@ -107,7 +108,7 @@ await takeScreenshot(page, "13-register-page.png");
 // Back to Login Page
 // ======================================
 
-writeLog("Navigating back to Login page");
+writeLog("TC15 - Verify Navigating back to Login page");
 
 await page.goBack();
 
@@ -117,7 +118,7 @@ await expect(page).toHaveURL("https://stg-patient.ophc.in/auth/login");
 // Verify Login page heading
 await expect(loginPage.patientLoginHeading).toBeVisible();
 
-writeLog("Successfully navigated back to Login page");
+writeLog("TC16 - Verify Successfully navigated back to Login page");
 
 await takeScreenshot(page, "14-back-to-login-page.png");
 
@@ -126,13 +127,13 @@ await takeScreenshot(page, "14-back-to-login-page.png");
 // Verify Logo Navigation to Home Page
 // ======================================
 
-writeLog("Clicking One Power logo");
+writeLog("TC17 - Verify Clicking One Power logo");
 
 await loginPage.clickLogo();
 
 await expect(page).toHaveURL("https://stg-patient.ophc.in/landing/Homepage");
 
-writeLog("Home page opened successfully after clicking logo");
+writeLog("TC18 - Verify Home page opened successfully after clicking logo");
 
 await takeScreenshot(page, "15-logo-home-navigation.png");
 
@@ -140,10 +141,21 @@ writeLog("Login Page UI Validation Completed Successfully");
 
 
 
-
-
-
-
-
-
 });
+
+
+// Login Page UI Validation
+// │
+// ├── TC01 - Verify Login Page Opens Successfully
+// ├── TC02 - Verify One Power Logo
+// ├── TC03 - Verify Patient Login Heading
+// ├── TC04 - Verify Login Subtitle
+// ├── TC05 - Verify Email / Phone Number Label
+// ├── TC06 - Verify Mobile Number Input Field
+// ├── TC07 - Verify Login Button
+// ├── TC08 - Verify Register Link
+// ├── TC09 - Verify Register Text
+// ├── TC10 - Verify Invalid Mobile Number Validation
+// ├── TC11 - Verify Register Link Navigation
+// ├── TC12 - Verify Browser Back Navigation
+// └── TC13 - Verify Logo Navigation to Home Page

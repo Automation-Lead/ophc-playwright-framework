@@ -17,7 +17,7 @@ This framework is designed to automate the OPHC Patient application with clean a
 - VS Code
 
 ---
-
+//all test case run at time npx playwright test --project=chromium
 # 📂 Project Structure
 
 ophc-playwright-framework

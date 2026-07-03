@@ -59,4 +59,16 @@ test('User should register successfully', async ({ page }) => {
     writeLog("Logout successful");
 
     await takeScreenshot(page, "06-logout.png");
-});
+}); 
+
+// TC01 → Open Register Page
+//         ↓
+// TC02 → Fill Registration Form
+//         ↓
+// TC03 → Enter OTP
+//         ↓
+// TC04 → Verify Registration Success
+//         ↓
+// TC05 → Open Profile Menu
+//         ↓
+// TC06 → Logout Successfully

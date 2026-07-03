@@ -37,3 +37,24 @@ test('User should see error message for invalid OTP', async ({ page }) => {
     writeLog("Invalid OTP validation verified successfully");
 
 });
+
+
+
+// | **TC No** | **Test Case Name**                    | **Validation**                                                                           |
+// | --------- | ------------------------------------- | ---------------------------------------------------------------------------------------- |
+// | **TC01**  | Verify Home Page Opens Successfully   | Open the Home page and verify it loads successfully.                                     |
+// | **TC02**  | Verify Login Page Opens               | Click the **Login** button and verify the Login page is displayed.                       |
+// | **TC03**  | Verify Login with Valid Mobile Number | Enter a valid mobile number and proceed to the OTP page.                                 |
+// | **TC04**  | Verify Invalid OTP Entry              | Enter an invalid OTP (e.g., `111111`) and verify the OTP is entered correctly.           |
+// | **TC05**  | Verify Invalid OTP Error Message      | Click **Verify** and verify that the appropriate invalid OTP error message is displayed. |
+ 
+
+// TC01 - Verify Home Page Opens Successfully
+//         ↓
+// TC02 - Verify Login Page Opens
+//         ↓
+// TC03 - Verify Login with Valid Mobile Number
+//         ↓
+// TC04 - Verify Invalid OTP Entry
+//         ↓
+// TC05 - Verify Invalid OTP Error Message

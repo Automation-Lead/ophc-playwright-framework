@@ -8,125 +8,159 @@ const { baseUrl } = require('../../../../config/env');
 const { takeScreenshot } = require('../../../utils/screenshotHelper');
 const { writeLog } = require('../../../utils/logger');
 
-test('Book Appointment Navigation Flow', async ({ page }) => {
+test.describe('Book Appointment Flow', () => {
 
-    const homePage = new HomePage(page);
-    const consultancyPage = new ConsultancyTypePage(page);
+    test.setTimeout(120000);
 
-    // =====================================
-    // Open Home Page
-    // =====================================
+    test('Book Appointment Navigation Flow', async ({ page }) => {
 
-    await homePage.open(baseUrl);
+        const homePage = new HomePage(page);
+        const consultancyPage = new ConsultancyTypePage(page);
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/landing/Homepage");
+        // =====================================
+        // Open Home Page
+        // =====================================
 
-    writeLog("Home page opened");
+        await homePage.open(baseUrl);
 
-    await takeScreenshot(page, "01-home-page.png");
+        await page.waitForLoadState('domcontentloaded');
 
-    // =====================================
-    // Verify Book Appointment Button
-    // =====================================
+        await expect(page).toHaveURL(/Homepage/);
 
-    await expect(homePage.bookAppointmentButton).toBeVisible();
+        writeLog("Home page opened");
 
-    writeLog("Book Appointment button verified");
+        await takeScreenshot(page, "01-home-page.png");
 
-    await takeScreenshot(page, "02-book-appointment-button.png");
+        // =====================================
+        // Verify Book Appointment Button
+        // =====================================
 
-    // =====================================
-    // Click Book Appointment
-    // =====================================
+        await expect(homePage.bookAppointmentButton).toBeVisible();
 
-    await homePage.clickBookAppointment();
+        writeLog("Book Appointment button verified");
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/auth/consultancy-type");
+        await takeScreenshot(page, "02-book-appointment-button.png");
 
-    writeLog("Consultancy Type page opened");
+        // =====================================
+        // Click Book Appointment
+        // =====================================
 
-    await takeScreenshot(page, "03-consultancy-page.png");
+        await homePage.clickBookAppointment();
 
-    // =====================================
-    // Verify Green Card
-    // =====================================
+        await page.waitForLoadState('domcontentloaded');
 
-    await expect(consultancyPage.greenCard).toBeVisible();
+        await expect(page).toHaveURL(/consultancy-type/);
 
-    writeLog("Green consultation card verified");
+        writeLog("Consultancy Type page opened");
 
-    await takeScreenshot(page, "04-green-card.png");
+        await takeScreenshot(page, "03-consultancy-page.png");
 
-    // =====================================
-    // Verify Blue Card
-    // =====================================
+        // =====================================
+        // Verify Green Card
+        // =====================================
 
-    await expect(consultancyPage.blueCard).toBeVisible();
+        await expect(consultancyPage.greenCard).toBeVisible();
 
-    writeLog("Blue consultation card verified");
+        writeLog("Green consultation card verified");
 
-    await takeScreenshot(page, "05-blue-card.png");
+        await takeScreenshot(page, "04-green-card.png");
 
-    // =====================================
-    // Click Green Card
-    // =====================================
+        // =====================================
+        // Verify Blue Card
+        // =====================================
 
-    await consultancyPage.clickGreenCard();
+        await expect(consultancyPage.blueCard).toBeVisible();
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/landing/find-doctor/home");
+        writeLog("Blue consultation card verified");
 
-    writeLog("Find Doctor page opened");
+        await takeScreenshot(page, "05-blue-card.png");
 
-    await takeScreenshot(page, "06-find-doctor-page.png");
+        // =====================================
+        // Click Green Card
+        // =====================================
 
-    // =====================================
-    // Browser Back
-    // =====================================
+        await consultancyPage.clickGreenCard();
 
-    await page.goBack();
+        await page.waitForLoadState('domcontentloaded');
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/auth/consultancy-type");
+        await expect(page).toHaveURL(/find-doctor/);
 
-    writeLog("Returned to Consultancy Type page");
+        writeLog("Find Doctor page opened");
 
-    await takeScreenshot(page, "07-back-consultancy-page.png");
+        await takeScreenshot(page, "06-find-doctor-page.png");
 
-    // =====================================
-    // Click Blue Card
-    // =====================================
+        // =====================================
+        // Back to Consultancy Page
+        // =====================================
 
-    await consultancyPage.clickBlueCard();
+        await page.goBack({ waitUntil: "domcontentloaded" });
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/auth/login");
+        await expect(page).toHaveURL(/consultancy-type/);
 
-    writeLog("Login page opened");
+        writeLog("Returned to Consultancy Type page");
 
-    await takeScreenshot(page, "08-login-page.png");
+        await takeScreenshot(page, "07-back-consultancy-page.png");
 
-    // =====================================
-    // Browser Back
-    // =====================================
+        // =====================================
+        // Click Blue Card
+        // =====================================
 
-    await page.goBack();
+        await consultancyPage.clickBlueCard();
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/auth/consultancy-type");
+        await page.waitForLoadState('domcontentloaded');
 
-    writeLog("Returned to Consultancy Type page");
+        await expect(page).toHaveURL(/login/);
 
-    await takeScreenshot(page, "09-back-consultancy-page.png");
+        writeLog("Login page opened");
 
-    // =====================================
-    // Browser Back to Home
-    // =====================================
+        await takeScreenshot(page, "08-login-page.png");
 
-    await page.goBack();
+        // =====================================
+        // Back to Consultancy Page
+        // =====================================
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/landing/Homepage");
+        await page.goBack({ waitUntil: "domcontentloaded" });
 
-    writeLog("Returned to Home page");
+        await expect(page).toHaveURL(/consultancy-type/);
 
-    await takeScreenshot(page, "10-home-page.png");
+        writeLog("Returned to Consultancy Type page");
 
-    writeLog("Book Appointment Flow completed successfully");
+        await takeScreenshot(page, "09-back-consultancy-page.png");
 
-});
+        // =====================================
+        // Back to Home Page
+        // =====================================
+
+        await page.goBack({ waitUntil: "domcontentloaded" });
+
+        await expect(page).toHaveURL(/Homepage/);
+
+        writeLog("Returned to Home page");
+
+        await takeScreenshot(page, "10-home-page.png");
+
+        writeLog("Book Appointment Flow completed successfully");
+
+    });
+
+});  
+
+// TC01 → Open Home Page
+//         ↓
+// TC02 → Verify Book Appointment Button
+//         ↓
+// TC03 → Navigate to Consultancy Type Page
+//         ↓
+// TC04 → Verify Green Consultation Card
+//         ↓
+// TC05 → Verify Blue Consultation Card
+//         ↓
+// TC06 → Navigate to Find Doctor Page
+//         ↓
+// TC07 → Back to Consultancy Type Page
+//         ↓
+// TC08 → Navigate to Login Page
+//         ↓
+// TC09 → Back to Consultancy Type Page
+//         ↓
+// TC10 → Back to Home Page

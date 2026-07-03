@@ -95,4 +95,23 @@ test('User should login with mobile OTP and logout successfully', async ({ page 
     }
 
 });
-});
+}); 
+
+
+// TC01 → Open Home Page
+//         ↓
+// TC02 → Open Login Page
+//         ↓
+// TC03 → Enter Mobile Number
+//         ↓
+// TC04 → Open OTP Page
+//         ↓
+// TC05 → Enter OTP
+//         ↓
+// TC06 → Verify Successful Login
+//         ↓
+// TC07 → Open Profile Menu
+//         ↓
+// TC08 → Logout
+//         ↓
+// TC09 → Verify Network Error (if displayed)

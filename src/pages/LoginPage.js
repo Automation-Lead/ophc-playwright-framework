@@ -1,3 +1,5 @@
+const { expect } = require('@playwright/test');
+
 class LoginPage {
   constructor(page) {
     this.page = page;
@@ -8,8 +10,7 @@ class LoginPage {
  this.noAccountMessage =
 page.locator("text=No account found with this phoneNumber");
 
-this.registerLink =
-page.locator("//a[normalize-space()='Register']");
+this.registerLink = page.locator("a.register-link");
  
   
 
@@ -73,9 +74,15 @@ async isAccountNotFound(){
 
 }
 
-async clickRegister(){
+async clickRegister() {
+
+    await this.registerLink.waitFor({
+        state: "visible"
+    });
 
     await this.registerLink.click();
+
+    await this.page.waitForURL("**/auth/register");
 
 }
 

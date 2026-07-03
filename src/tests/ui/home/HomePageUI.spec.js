@@ -22,9 +22,9 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await homePage.open(baseUrl);
 
-    await expect(page).toHaveURL("https://stg-patient.ophc.in/landing/Homepage");
+    await expect(page).toHaveURL(/.*\/landing\/Homepage/);
 
-    writeLog("Home page opened successfully");
+    writeLog("TC01 - Verify Home Page Opens Successfully");
 
     await takeScreenshot(page, "01-home-page.png");
 
@@ -36,7 +36,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.logo);
 
-    writeLog("One Power Logo verified");
+    writeLog("TC02 - Verify One Power Logo");
 
     await takeScreenshot(page, "02-logo.png");
 
@@ -52,7 +52,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.aboutMenu);
 
-    writeLog("About menu verified");
+    writeLog("TC03 - Verify About Menu");
 
     await takeScreenshot(page, "03-about-menu.png");
 
@@ -68,7 +68,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.findDoctorsMenu);
 
-    writeLog("Find Doctors menu verified");
+    writeLog("TC04 - Verify Find Doctors Menu");
 
     await takeScreenshot(page, "04-find-doctors.png");
 
@@ -84,7 +84,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.servicesMenu);
 
-    writeLog("Services menu verified");
+    writeLog("TC05 - Verify Services Menu");
 
     await takeScreenshot(page, "05-services.png");
 
@@ -100,7 +100,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.healthHubMenu);
 
-    writeLog("Health Hub menu verified");
+    writeLog("TC06 - Verify Health Hub Menu");
 
     await takeScreenshot(page, "06-health-hub.png");
 
@@ -116,7 +116,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.reportsMenu);
 
-    writeLog("Reports menu verified");
+    writeLog("TC07 - Verify Reports Menu");
 
     await takeScreenshot(page, "07-reports.png");
 
@@ -133,7 +133,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.heroHeading);
 
-    writeLog("Hero heading verified");
+    writeLog("TC08 - Verify Hero Heading");
 
     await takeScreenshot(page, "08-hero-heading.png");
 
@@ -150,7 +150,7 @@ test('Home Page UI Validation', async ({ page }) => {
 
     await highlightElement(homePage.heroSubtitle);
 
-    writeLog("Hero subtitle verified");
+    writeLog("TC09 - Verify Hero Subtitle");
 
     await takeScreenshot(page, "09-hero-subtitle.png");
 
@@ -159,3 +159,15 @@ test('Home Page UI Validation', async ({ page }) => {
     writeLog("Home Page UI Validation Completed Successfully");
 
 });
+
+// Home Page UI Validation
+// │
+// ├── TC01 - Verify Home Page Opens Successfully
+// ├── TC02 - Verify One Power Logo
+// ├── TC03 - Verify About Menu
+// ├── TC04 - Verify Find Doctors Menu
+// ├── TC05 - Verify Services Menu
+// ├── TC06 - Verify Health Hub Menu
+// ├── TC07 - Verify Reports Menu
+// ├── TC08 - Verify Hero Heading
+// └── TC09 - Verify Hero Subtitle

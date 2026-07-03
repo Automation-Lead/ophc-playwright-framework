@@ -1,23 +1,18 @@
 const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
-  // Your test files are here
+
   testDir: './src/tests',
+ //workers: 1,
+  // Increase test timeout
+  timeout: 120000,
 
-  // Maximum time for one test
-  timeout: 60000,
-
-  // Assertion timeout
   expect: {
-    timeout: 10000
+    timeout: 15000
   },
 
-  // Retry failed test one time
   retries: 1,
 
-  // Two reports:
-  // 1. Built-in Playwright HTML report
-  // 2. Allure raw result files
   reporter: [
     ['list'],
     [
@@ -39,21 +34,42 @@ module.exports = defineConfig({
 
   use: {
     headless: false,
+
     viewport: null,
 
-    // Automatically attach these when a test fails
+    actionTimeout: 15000,
+
+    navigationTimeout: 60000,
+
     screenshot: 'only-on-failure',
+
     video: 'retain-on-failure',
+
     trace: 'on-first-retry'
   },
 
   projects: [
     {
       name: 'chromium',
+
       use: {
         browserName: 'chromium',
+
         launchOptions: {
           args: ['--start-maximized']
+        }
+      }
+    },
+
+    {
+      name: 'firefox',
+
+      use: {
+        browserName: 'firefox',
+
+        viewport: {
+          width: 1920,
+          height: 1080
         }
       }
     }

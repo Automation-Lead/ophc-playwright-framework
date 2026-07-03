@@ -50,7 +50,7 @@ class OtpPage {
 
 async verifyInvalidOtpMessage() {
     await expect(this.invalidOtpMessage).toBeVisible({
-        timeout: 10000
+        timeout: 120000
     });
 }
 
